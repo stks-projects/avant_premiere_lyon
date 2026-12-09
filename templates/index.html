@@ -5,91 +5,244 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Avant-Premières Lyon</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #09090b 0%, #0c0a09 100%);
+        }
+
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .pill-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .pill-btn:not(.active):hover {
+            transform: translateY(-1px);
+            border-color: #a1a1aa;
+        }
+
+        .pill-btn.active {
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.25);
+        }
+
+        .movie-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+            border-color: #3f3f46;
+        }
+
+        .slot-item {
+            transition: all 0.2s ease;
+        }
+
+        .slot-item:hover {
+            background: rgba(39, 39, 42, 0.8);
+            border-color: #52525b;
+        }
+
+        .btn-reserve {
+            transition: all 0.2s ease;
+        }
+
+        .btn-reserve:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+        }
+
+        select, input[type="date"] {
+            transition: all 0.2s ease;
+        }
+
+        select:focus, input[type="date"]:focus {
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+        }
+
+        .cast-toggle {
+            transition: all 0.2s ease;
+        }
+
+        .cast-toggle.active {
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.3);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .poster-img {
+            transition: transform 0.3s ease;
+        }
+
+        .movie-card:hover .poster-img {
+            transform: scale(1.02);
+        }
+
+        /* Scrollbar stylisée */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #18181b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #52525b;
+        }
+
+        /* Amélioration du date picker en dark mode */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.6);
+            cursor: pointer;
+        }
+    </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen py-10 px-4 font-sans selection:bg-amber-400 selection:text-zinc-950">
-    <div class="max-w-3xl mx-auto">
+<body class="text-zinc-100 min-h-screen font-sans selection:bg-amber-400 selection:text-zinc-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        
         <!-- Header -->
-        <header class="mb-8 text-center">
-            <h1 class="text-4xl font-extrabold text-amber-400 tracking-tight">Avant-Premières Lyon</h1>
-            <p class="text-zinc-400 mt-2 text-sm sm:text-base">Le Comœdia & les cinémas UGC de la Métropole</p>
+        <header class="mb-10 text-center fade-in">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 mb-4 shadow-lg shadow-amber-500/20">
+                <svg class="w-7 h-7 text-zinc-950" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/>
+                </svg>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 tracking-tight">
+                Avant-Premières Lyon
+            </h1>
+            <p class="text-zinc-400 mt-3 text-sm sm:text-base max-w-md mx-auto">
+                Le Comœdia & les cinémas UGC, Pathé et Lumière de la Métropole
+            </p>
         </header>
 
         <!-- Barre de recherche et filtres -->
-        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 mb-8 shadow-xl space-y-4">
+        <section class="glass-panel border border-zinc-800/80 rounded-2xl p-4 sm:p-6 mb-8 shadow-2xl fade-in" style="animation-delay: 0.1s">
             
-            <!-- 1. Barre de recherche textuelle -->
-            <div class="relative">
+            <!-- 1. Barre de recherche -->
+            <div class="relative mb-5">
+                <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
                 <input 
                     type="text" 
                     id="search-input" 
                     placeholder="Rechercher un film, un invité, un cinéma..." 
-                    class="w-full bg-zinc-800 border border-zinc-700 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 placeholder-zinc-500 transition"
+                    class="search-input w-full bg-zinc-800/80 border border-zinc-700/80 text-white rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400/50 placeholder-zinc-500 transition-all"
                 >
             </div>
 
-            <!-- 2. Filtres rapides par Période (Chips) -->
-            <div>
-                <span class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Date :</span>
+            <!-- 2. Filtres rapides par Période -->
+            <div class="mb-5">
+                <span class="block text-[11px] font-bold uppercase tracking-widest text-zinc-500 mb-3">Période</span>
                 <div class="flex flex-wrap gap-2" id="date-pills">
-                    <button data-filter="all" class="pill-btn active px-3.5 py-1.5 rounded-full text-xs font-medium border border-amber-400 bg-amber-400 text-zinc-950 transition">
+                    <button data-filter="all" class="pill-btn active px-4 py-2 rounded-full text-xs font-semibold border border-amber-400 bg-amber-400 text-zinc-950">
                         Toutes les dates
                     </button>
-                    <button data-filter="today" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-500 transition">
+                    <button data-filter="today" class="pill-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-700/80 bg-zinc-800/60 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800">
                         Aujourd'hui
                     </button>
-                    <button data-filter="tomorrow" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-500 transition">
+                    <button data-filter="tomorrow" class="pill-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-700/80 bg-zinc-800/60 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800">
                         Demain
                     </button>
-                    <button data-filter="weekend" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-500 transition">
+                    <button data-filter="weekend" class="pill-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-700/80 bg-zinc-800/60 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800">
                         Ce week-end
                     </button>
-                    <button data-filter="week" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-500 transition">
+                    <button data-filter="week" class="pill-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-700/80 bg-zinc-800/60 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800">
                         7 prochains jours
                     </button>
                 </div>
             </div>
 
-            <!-- 3. Filtres complémentaires : Équipe, Cinéma & Date précise -->
-            <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-zinc-800/80">
-                <div class="flex flex-wrap items-center gap-3">
+            <!-- 3. Filtres complémentaires -->
+            <div class="pt-5 border-t border-zinc-800/60">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <!-- Filtre Équipe -->
-                    <button id="cast-toggle" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-purple-500/40 bg-purple-950/30 text-purple-300 hover:bg-purple-900/50 transition flex items-center gap-1.5">
-                        <span>👥 Avec équipe</span>
+                    <button id="cast-toggle" class="cast-toggle px-4 py-2.5 rounded-xl text-xs font-semibold border border-purple-500/30 bg-purple-950/30 text-purple-300 hover:bg-purple-900/40 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span>Avec équipe</span>
                     </button>
+
                     <!-- Filtre Réseau -->
-                    <div class="flex items-center gap-2">
-                        <label for="network-filter" class="text-xs font-bold uppercase tracking-wider text-zinc-400">Réseau :</label>
-                        <select id="network-filter" class="bg-zinc-800 border border-zinc-700 text-white rounded-lg px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <div class="relative">
+                        <label for="network-filter" class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1.5">Réseau</label>
+                        <select id="network-filter" class="w-full bg-zinc-800/80 border border-zinc-700/80 text-white rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400/50 appearance-none cursor-pointer">
                             <option value="">Tous les réseaux</option>
                             <option value="UGC">UGC</option>
                             <option value="Pathé">Pathé</option>
                             <option value="Cinémas Lumière">Cinémas Lumière</option>
                             <option value="Autres">Autres</option>
                         </select>
+                        <svg class="absolute right-3 bottom-3 w-4 h-4 text-zinc-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
                     </div>
+
                     <!-- Filtre Cinéma -->
-                    <div class="flex items-center gap-2">
-                        <label for="cinema-filter" class="text-xs font-bold uppercase tracking-wider text-zinc-400">Cinéma :</label>
-                        <select id="cinema-filter" class="bg-zinc-800 border border-zinc-700 text-white rounded-lg px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <div class="relative">
+                        <label for="cinema-filter" class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1.5">Cinéma</label>
+                        <select id="cinema-filter" class="w-full bg-zinc-800/80 border border-zinc-700/80 text-white rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400/50 appearance-none cursor-pointer">
                             <option value="">Tous les cinémas</option>
                             <!--__CINEMA_OPTIONS__-->
                         </select>
+                        <svg class="absolute right-3 bottom-3 w-4 h-4 text-zinc-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
                     </div>
 
                     <!-- Date libre -->
-                    <div class="flex items-center gap-2">
-                        <label for="custom-date" class="text-xs font-bold uppercase tracking-wider text-zinc-400">Date précise :</label>
-                        <input type="date" id="custom-date" class="bg-zinc-800 border border-zinc-700 text-white rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <div class="relative">
+                        <label for="custom-date" class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1.5">Date précise</label>
+                        <input type="date" id="custom-date" class="w-full bg-zinc-800/80 border border-zinc-700/80 text-white rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400/50 cursor-pointer">
                     </div>
                 </div>
 
-                <div id="results-count" class="text-xs text-zinc-400 font-medium"></div>
+                <!-- Compteur de résultats -->
+                <div class="mt-4 flex justify-end">
+                    <div id="results-count" class="text-xs text-zinc-500 font-medium bg-zinc-800/50 px-3 py-1.5 rounded-full"></div>
+                </div>
             </div>
         </section>
 
-        <!-- Liste des films regroupés -->
-        <main id="movies-list" class="space-y-5"></main>
-        <p id="empty-state" class="text-center text-zinc-500 py-16 hidden">Aucune avant-première trouvée pour ces critères.</p>
+        <!-- Liste des films -->
+        <main id="movies-list" class="space-y-4 sm:space-y-5"></main>
+        
+        <!-- État vide -->
+        <div id="empty-state" class="hidden text-center py-20 fade-in">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-zinc-800/50 mb-4">
+                <svg class="w-8 h-8 text-zinc-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+            <p class="text-zinc-400 text-lg font-medium">Aucune avant-première trouvée</p>
+            <p class="text-zinc-600 text-sm mt-1">Essayez de modifier vos filtres de recherche</p>
+        </div>
     </div>
 
     <script>
@@ -183,7 +336,6 @@
                 const entry = moviesMap.get(key);
                 if (!entry.poster_url && s.poster_url) entry.poster_url = s.poster_url;
                 
-                // Si la séance apporte une description plus complète (ex: Comœdia), on la retient
                 if (s.description && (!entry.description || s.description.length > entry.description.length)) {
                     entry.description = s.description;
                 }
@@ -197,7 +349,7 @@
 
         function render(groupedMovies, totalScreeningsCount) {
             listEl.innerHTML = '';
-            countEl.textContent = `${groupedMovies.length} film${groupedMovies.length > 1 ? 's' : ''} (${totalScreeningsCount} séance${totalScreeningsCount > 1 ? 's' : ''})`;
+            countEl.textContent = `${groupedMovies.length} film${groupedMovies.length > 1 ? 's' : ''} · ${totalScreeningsCount} séance${totalScreeningsCount > 1 ? 's' : ''}`;
 
             if (groupedMovies.length === 0) {
                 emptyEl.classList.remove('hidden');
@@ -205,23 +357,33 @@
             }
             emptyEl.classList.add('hidden');
 
-            groupedMovies.forEach(movie => {
+            groupedMovies.forEach((movie, index) => {
                 const card = document.createElement('article');
-                card.className = "bg-zinc-900 border border-zinc-800 rounded-2xl p-4 sm:p-5 hover:border-zinc-700 transition flex flex-col sm:flex-row gap-4 sm:gap-5 shadow-md relative";
+                card.className = "movie-card glass-panel border border-zinc-800/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-6 fade-in";
+                card.style.animationDelay = `${index * 0.05}s`;
 
                 const posterHtml = movie.poster_url 
-                    ? `<img src="${movie.poster_url}" alt="${movie.title}" class="w-20 h-28 sm:w-28 sm:h-40 object-cover rounded-xl shrink-0 border border-zinc-800 shadow self-start">`
-                    : `<div class="w-20 h-28 sm:w-28 sm:h-40 bg-zinc-800 rounded-xl shrink-0 flex items-center justify-center text-zinc-500 text-xs text-center p-2 self-start">Sans affiche</div>`;
+                    ? `<div class="shrink-0 self-start sm:self-center overflow-hidden rounded-xl border border-zinc-700/50 shadow-lg">
+                         <img src="${movie.poster_url}" alt="${movie.title}" class="poster-img w-24 h-36 sm:w-32 sm:h-48 object-cover">
+                       </div>`
+                    : `<div class="w-24 h-36 sm:w-32 sm:h-48 bg-zinc-800/80 rounded-xl shrink-0 flex items-center justify-center text-zinc-600 text-xs text-center p-3 self-start sm:self-center border border-zinc-700/50">
+                         <div>
+                           <svg class="w-8 h-8 mx-auto mb-1 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
+                           </svg>
+                           Sans affiche
+                         </div>
+                       </div>`;
 
                 const castBadge = movie.has_cast
-                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                        👥 En présence de l'équipe
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-purple-500/15 text-purple-300 border border-purple-500/25">
+                         <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                           <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/>
+                         </svg>
+                         Équipe présente
                        </span>`
                     : '';
 
-                // Règle d'affichage :
-                // - Si plusieurs séances : masquée par défaut et lisible au survol
-                // - Si séance unique : affichée sous le titre
                 let descriptionHtml = '';
                 const hasMultipleScreenings = movie.screenings.length > 1;
 
@@ -229,35 +391,38 @@
                     if (hasMultipleScreenings) {
                         descriptionHtml = `
                             <div class="relative group mt-2 inline-flex items-center">
-                                <span class="text-xs text-zinc-500 underline decoration-dotted underline-offset-2 cursor-help hover:text-zinc-300 transition">
-                                    ℹ️ En savoir plus sur le film
+                                <span class="text-xs text-zinc-500 underline decoration-dotted underline-offset-4 cursor-help hover:text-amber-400 transition-colors">
+                                    En savoir plus
                                 </span>
-                                <div class="absolute left-0 bottom-full mb-2 w-72 sm:w-96 p-3 bg-zinc-950/95 border border-zinc-700 rounded-xl text-xs text-zinc-300 shadow-2xl backdrop-blur-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-150 z-20 pointer-events-none">
+                                <div class="absolute left-0 bottom-full mb-3 w-72 sm:w-96 p-4 bg-zinc-900/95 border border-zinc-700 rounded-xl text-xs text-zinc-300 shadow-2xl backdrop-blur-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-20 pointer-events-none">
                                     ${movie.description}
                                 </div>
                             </div>
                         `;
                     } else {
-                        descriptionHtml = `<p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">${movie.description}</p>`;
+                        descriptionHtml = `<p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-3">${movie.description}</p>`;
                     }
                 }
 
                 const slotsHtml = movie.screenings.map(s => {
                     const isCast = (s.has_cast === 1 || s.has_cast === true);
                     return `
-                        <div class="flex items-center justify-between gap-3 bg-zinc-950/60 border border-zinc-800/80 rounded-xl px-3 py-2 hover:border-zinc-700 transition">
-                            <div class="flex flex-col min-w-0">
-                                <span class="text-xs font-semibold text-zinc-200 truncate">
+                        <div class="slot-item flex items-center justify-between gap-3 bg-zinc-950/50 border border-zinc-800/60 rounded-xl px-3.5 py-2.5">
+                            <div class="flex flex-col min-w-0 flex-1">
+                                <span class="text-xs sm:text-sm font-semibold text-zinc-100 truncate">
                                     ${s.cinema}
                                 </span>
-                                <span class="text-[11px] text-amber-400 font-medium">
+                                <span class="text-[11px] sm:text-xs text-amber-400/90 font-medium mt-0.5">
                                     ${formatDateFr(s.date)} à ${s.time}
-                                    ${isCast ? '<span class="text-purple-300 ml-1 font-semibold">• avec équipe</span>' : ''}
+                                    ${isCast ? '<span class="text-purple-300 ml-1.5 font-semibold">· avec équipe</span>' : ''}
                                 </span>
                             </div>
                             ${s.url ? `
-                                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-zinc-950 px-2.5 py-1 rounded-lg transition shadow-sm">
-                                    Réserver ↗
+                                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="btn-reserve shrink-0 text-xs font-bold bg-amber-400 hover:bg-amber-300 text-zinc-950 px-3.5 py-1.5 rounded-lg shadow-sm flex items-center gap-1">
+                                    Réserver
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                    </svg>
                                 </a>
                             ` : ''}
                         </div>
@@ -266,16 +431,18 @@
 
                 card.innerHTML = `
                     ${posterHtml}
-                    <div class="flex-1 min-w-0 flex flex-col justify-between">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h2 class="text-lg sm:text-xl font-bold text-white leading-snug lowercase">${movie.title}</h2>
+                    <div class="flex-1 min-w-0 flex flex-col">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <h2 class="text-base sm:text-xl font-bold text-white leading-tight">${movie.title}</h2>
                                 ${castBadge}
                             </div>
                             ${descriptionHtml}
                         </div>
-                        <div class="mt-4 pt-3 border-t border-zinc-800/80 space-y-2">
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">Séances disponibles :</span>
+                        <div class="mt-4 pt-4 border-t border-zinc-800/60">
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2.5">
+                                ${movie.screenings.length} séance${movie.screenings.length > 1 ? 's' : ''} disponible${movie.screenings.length > 1 ? 's' : ''}
+                            </span>
                             <div class="grid grid-cols-1 gap-2">
                                 ${slotsHtml}
                             </div>
@@ -315,9 +482,9 @@
         castToggleBtn.addEventListener('click', () => {
             onlyWithCast = !onlyWithCast;
             if (onlyWithCast) {
-                castToggleBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold border border-purple-400 bg-purple-600 text-white transition flex items-center gap-1.5 shadow-sm";
+                castToggleBtn.className = "cast-toggle active px-4 py-2.5 rounded-xl text-xs font-semibold border border-purple-400 bg-purple-600 text-white flex items-center justify-center gap-2";
             } else {
-                castToggleBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold border border-purple-500/40 bg-purple-950/30 text-purple-300 hover:bg-purple-900/50 transition flex items-center gap-1.5";
+                castToggleBtn.className = "cast-toggle px-4 py-2.5 rounded-xl text-xs font-semibold border border-purple-500/30 bg-purple-950/30 text-purple-300 hover:bg-purple-900/40 flex items-center justify-center gap-2";
             }
             applyAllFilters();
         });
@@ -325,9 +492,9 @@
         pills.forEach(btn => {
             btn.addEventListener('click', () => {
                 pills.forEach(p => {
-                    p.className = "pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-500 transition";
+                    p.className = "pill-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-700/80 bg-zinc-800/60 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800";
                 });
-                btn.className = "pill-btn active px-3.5 py-1.5 rounded-full text-xs font-medium border border-amber-400 bg-amber-400 text-zinc-950 transition";
+                btn.className = "pill-btn active px-4 py-2 rounded-full text-xs font-semibold border border-amber-400 bg-amber-400 text-zinc-950";
                 
                 activeDateMode = btn.dataset.filter;
                 customDateInput.value = '';
@@ -338,7 +505,7 @@
         customDateInput.addEventListener('change', () => {
             if (customDateInput.value) {
                 pills.forEach(p => {
-                    p.className = "pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-500 transition";
+                    p.className = "pill-btn px-4 py-2 rounded-full text-xs font-semibold border border-zinc-700/80 bg-zinc-800/60 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800";
                 });
                 activeDateMode = 'custom';
                 applyAllFilters();
@@ -356,8 +523,9 @@
             if (cinemaSelect.value) {
                 networkSelect.value = getNetwork(cinemaSelect.value);
             }
-    applyAllFilters();
-});
+            applyAllFilters();
+        });
+        
         applyAllFilters();
     </script>
 </body>
