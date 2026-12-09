@@ -73,13 +73,108 @@
             border-color: #3a3a5c;
         }
 
-        .btn-reserve {
-            transition: all 0.2s ease;
+        /* ===== TICKET DE CINÉMA ===== */
+        .ticket {
+            position: relative;
+            display: inline-flex;
+            align-items: stretch;
+            text-decoration: none;
+            cursor: pointer;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+            transition: filter 0.2s ease;
         }
 
-        .btn-reserve:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 14px var(--primary-glow);
+        .ticket:hover {
+            filter: drop-shadow(0 4px 14px var(--primary-glow));
+        }
+
+        .ticket-main {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: linear-gradient(135deg, #a5b0fc 0%, #8b9cf9 100%);
+            color: #0a0a12;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            padding: 7px 12px 7px 10px;
+            border-radius: 6px 0 0 6px;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+
+        .ticket-perf {
+            width: 0;
+            border-left: 2px dashed rgba(10, 10, 18, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .ticket-stub {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #c7d2fe;
+            padding: 5px 7px;
+            border-radius: 0 6px 6px 0;
+            transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.5, 1), opacity 0.35s ease;
+            transform-origin: left center;
+        }
+
+        .ticket-bars {
+            display: block;
+            width: 16px;
+            height: 20px;
+            background: repeating-linear-gradient(90deg,
+                #0a0a12 0px, #0a0a12 1.5px, transparent 1.5px, transparent 3px,
+                #0a0a12 3px, #0a0a12 4.5px, transparent 4.5px, transparent 6px,
+                #0a0a12 6px, #0a0a12 7px, transparent 7px, transparent 9px,
+                #0a0a12 9px, #0a0a12 11px, transparent 11px, transparent 12.5px);
+        }
+
+        /* Encoches circulaires à la jonction (haut et bas) */
+        .ticket::before,
+        .ticket::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #0d0d17;
+            right: 26px;
+            z-index: 1;
+        }
+
+        .ticket::before { top: -6px; }
+        .ticket::after { bottom: -6px; }
+
+        /* Effet de déchirure au survol */
+        .ticket:hover .ticket-stub,
+        .ticket.torn .ticket-stub {
+            transform: translateX(18px) rotate(12deg);
+            opacity: 0;
+        }
+
+        .ticket:hover .ticket-perf,
+        .ticket.torn .ticket-perf {
+            border-left-color: rgba(10, 10, 18, 0.8);
+            border-left-width: 2.5px;
+        }
+
+        .ticket:hover .ticket-main,
+        .ticket.torn .ticket-main {
+            border-radius: 6px;
+            padding-right: 10px;
+        }
+
+        /* Petite animation de "secousse" au hover avant déchirure */
+        @keyframes ticketShake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-1.5deg); }
+            75% { transform: rotate(1.5deg); }
+        }
+
+        .ticket:hover {
+            animation: ticketShake 0.3s ease;
         }
 
         .search-input:focus,
@@ -446,11 +541,10 @@
                                 </span>
                             </div>
                             ${s.url ? `
-                                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="btn-reserve shrink-0 text-xs font-bold bg-indigo-300 hover:bg-indigo-200 text-[#0a0a12] px-3.5 py-1.5 rounded-lg shadow-sm flex items-center gap-1">
-                                    Réserver
-                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                                    </svg>
+                                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="ticket shrink-0" data-ticket>
+                                    <span class="ticket-main">Réserver</span>
+                                    <span class="ticket-perf"></span>
+                                    <span class="ticket-stub"><span class="ticket-bars"></span></span>
                                 </a>
                             ` : ''}
                         </div>
@@ -551,6 +645,14 @@
                 networkSelect.value = getNetwork(cinemaSelect.value);
             }
             applyAllFilters();
+        });
+
+        // Déchirure définitive au clic sur un ticket
+        listEl.addEventListener('click', (e) => {
+            const ticket = e.target.closest('[data-ticket]');
+            if (ticket) {
+                ticket.classList.add('torn');
+            }
         });
 
         applyAllFilters();
