@@ -443,12 +443,30 @@
             if (name.includes('lumière') || name.includes('lumiere')) return 'Cinémas Lumière';
             return 'Autres';
         }
-
+        
+        function normalizeTitleKey(title) {
+            return (title || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '') // ignore les différences d'accents
+                .replace(/\s*([:;!?,-])\s*/g, '$1') // supprime les espaces autour de la ponctuation (ex: " : " -> ":")
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+        
         function groupScreeningsByMovie(screenings) {
             const moviesMap = new Map();
-
-            screenings.forEach(s => {
-                const key = s.title.trim().toLowerCase();
+        
+            // Tri préalable par ordre alphabétique du réseau (puis du cinéma)
+            // pour que la première affiche rencontrée soit celle du premier réseau alphabétique
+            const sortedByNetwork = [...screenings].sort((a, b) => {
+                const netCmp = getNetwork(a.cinema).localeCompare(getNetwork(b.cinema), 'fr');
+                if (netCmp !== 0) return netCmp;
+                return a.cinema.localeCompare(b.cinema, 'fr');
+            });
+        
+            sortedByNetwork.forEach(s => {
+                const key = normalizeTitleKey(s.title);
                 if (!moviesMap.has(key)) {
                     moviesMap.set(key, {
                         title: s.title,
@@ -466,8 +484,20 @@
                 if (s.has_cast === 1 || s.has_cast === true) entry.has_cast = true;
                 entry.screenings.push(s);
             });
-
-            return Array.from(moviesMap.values());
+        
+            // On remet ensuite les séances de chaque film dans l'ordre chronologique (date + heure)
+            // et on trie les films par date de première séance
+            const movies = Array.from(moviesMap.values());
+            movies.forEach(movie => {
+                movie.screenings.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+            });
+            movies.sort((a, b) => {
+                const firstA = `${a.screenings[0].date} ${a.screenings[0].time}`;
+                const firstB = `${b.screenings[0].date} ${b.screenings[0].time}`;
+                return firstA.localeCompare(firstB);
+            });
+        
+            return movies;
         }
 
         function render(groupedMovies, totalScreeningsCount) {
